@@ -101,4 +101,10 @@ def parse_args():
         help="列出 RVC 可用模型并退出"
     )
 
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="从上次保存的断点继续处理"
+    )
+
     return parser.parse_args()

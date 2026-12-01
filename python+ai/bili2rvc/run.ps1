@@ -1,5 +1,8 @@
 ./.venv/Scripts/python.exe ./src/bili2rvc.py `
-        --url "https://www.bilibili.com/video/BV1Ze4y1V7bZ/?"
+        --url "https://www.bilibili.com/video/BV1V61KzuEcc/?" `
+        --pitch -15 `
+        --vocal-volume 1.5 `
+        --bgm-volume 0.6
 
 # usage: bili2rvc.py [-h] [--url URL] [--model MODEL] [--index INDEX] [--pitch PITCH] [--index-rate INDEX_RATE] [--rms RMS]
 #                    [--protect PROTECT] [--vocal-volume VOCAL_VOLUME] [--bgm-volume BGM_VOLUME] [--f0-method F0_METHOD]

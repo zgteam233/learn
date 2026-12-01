@@ -27,6 +27,7 @@ VOCAL = SEPARATED / "htdemucs" / "output" / "vocals.wav"
 NOVOCALS = SEPARATED / "htdemucs" / "output" / "no_vocals.wav"
 
 FINAL_OUTPUT = WORKDIR / "final.wav"
+CHECKPOINT = WORKDIR / ".bili2rvc_checkpoint.json"
 
 RVC_ROOT = Path(r"C:\RVC").resolve()
 INDEX_DIR = RVC_ROOT / "assets" / "indices"

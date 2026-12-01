@@ -55,6 +55,7 @@ Bili2RVC 是一个命令行工具，可将 Bilibili 视频中的人声转换为�
 | `--speaker-id` | `0` | 说话人 ID |
 | `--no-cleanup` | 关闭 | 保留视频、音频和分离结果等中间文件 |
 | `--list-models` | 关闭 | 查询并打印 RVC 可用模型 |
+| `--resume` | 关闭 | 从上次保存的断点继续跳过已完成阶段 |
 
 例如，调整变调并保留处理中间文件：
 
@@ -66,6 +67,16 @@ Bili2RVC 是一个命令行工具，可将 Bilibili 视频中的人声转换为�
 ```
 
 运行成功后，最终音频写入当前工作目录下的 `final.wav`。默认情况下，处理完成后会清理下载视频、提取音频、转换音频和 Demucs 分离目录。
+
+## 断点续跑
+
+处理中断或某个阶段失败后，可使用与上次相同的参数再次运行，并加上 `--resume`：
+
+```powershell
+.\.venv\Scripts\python.exe .\src\bili2rvc.py --resume --url "https://www.bilibili.com/video/BVxxxxxxxxxx/" --model "danling_newV3" --index "danling_newV3_added_IVF4158_Flat_nprobe_1_danling_newV3_v2"
+```
+
+断点保存在当前工作目录的 `.bili2rvc_checkpoint.json`；只有阶段标记已完成且对应输出文件仍存在时才会跳过该阶段。参数发生变化时会清除断点并重新开始。成功结束后，断点文件会自动删除。
 
 > 注意：当前 `--list-models` 选项是在下载和 Demucs 分离之后执行的，因此调用它仍需要满足前置处理依赖。
 
