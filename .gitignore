@@ -180,10 +180,11 @@ __marimo__/
 
 # PyCharm / JetBrains
 .idea/
-*/.idea/
+**/.idea/
+**/PyCharmHome/
 
 # Visual Studio Code
-.vscode/
+**/.vscode/
 
 # Cursor 编辑器 AI 功能配置
 .cursorignore
